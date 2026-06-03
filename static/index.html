@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Loan Advisor</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="screen active">
+    <div class="login-card">
+      <div class="logo">💰 LoanAdvisor AI</div>
+      <h2>Sign In</h2>
+      <p class="subtitle">Enter your access token to continue</p>
+      <input id="token-input" type="password" placeholder="Bearer token" />
+      <button id="login-btn" onclick="login()">Continue →</button>
+      <div id="login-error" class="error-msg hidden"></div>
+      <div class="demo-section">
+        <p>Demo tokens:</p>
+        <div id="demo-tokens"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app-screen" class="screen">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="logo-small">💰 LoanAdvisor AI</span>
+        <button class="btn-icon" onclick="logout()" title="Logout">⏏</button>
+      </div>
+
+      <div class="user-card">
+        <div class="user-name" id="sidebar-name">—</div>
+        <div class="user-sub" id="sidebar-employment">—</div>
+      </div>
+
+      <div class="profile-section">
+        <h3>Your Profile</h3>
+        <label>Monthly Income (₹)
+          <input type="number" id="p-income" placeholder="e.g. 75000" />
+        </label>
+        <label>Employment Type
+          <select id="p-employment">
+            <option value="salaried">Salaried</option>
+            <option value="self_employed_professional">Self-Employed Professional</option>
+            <option value="self_employed_business">Self-Employed Business</option>
+          </select>
+        </label>
+        <label>Existing EMI (₹/mo)
+          <input type="number" id="p-existing-emi" placeholder="0" />
+        </label>
+        <label>Credit Score
+          <input type="number" id="p-credit" placeholder="e.g. 720" min="300" max="900" />
+        </label>
+        <label>Has Active Loan?
+          <select id="p-has-loan">
+            <option value="false">No</option>
+            <option value="true">Yes</option>
+          </select>
+        </label>
+        <button class="btn-primary" onclick="saveProfile()">Update Profile</button>
+        <div id="profile-msg" class="success-msg hidden"></div>
+      </div>
+
+      <div class="emi-calc">
+        <h3>Quick EMI Calculator</h3>
+        <label>Amount (₹)<input type="number" id="calc-amount" placeholder="100000" /></label>
+        <label>Rate (% p.a.)<input type="number" id="calc-rate" placeholder="12.5" step="0.1" /></label>
+        <label>Tenure (months)<input type="number" id="calc-tenure" placeholder="24" /></label>
+        <button class="btn-secondary" onclick="calculateEMI()">Calculate</button>
+        <div id="emi-result" class="emi-result hidden"></div>
+      </div>
+
+      <button class="btn-danger" onclick="clearHistory()">🗑 Clear Chat</button>
+    </aside>
+
+    <main class="chat-area">
+      <div class="chat-header">
+        <span>AI Loan Advisor</span>
+        <span class="loan-amount-badge">
+          Loan amount: ₹<input type="number" id="loan-amount-input" value="100000" style="width:90px;border:none;background:transparent;font-weight:600;font-size:14px;" onchange="setLoanAmount(this.value)" />
+        </span>
+      </div>
+      <div id="chat-messages" class="chat-messages">
+        <div class="msg assistant">
+          <div class="bubble">
+            👋 Hello! I'm your AI Loan Advisor. Tell me what you need — a personal loan, business funding, or a quick advance — and I'll help you find the right product and calculate your EMI options.<br/><br/>
+            <strong>You can ask things like:</strong><br/>
+            • "What loan options do I have for ₹2 lakh?"<br/>
+            • "Compare 12, 24, and 36 month tenures for me"<br/>
+            • "What's the total interest if I take ₹3 lakh for 3 years?"<br/>
+            • "Which product is cheapest for me?"
+          </div>
+        </div>
+      </div>
+      <div class="chat-input-row">
+        <textarea id="chat-input" placeholder="Ask about loans, EMIs, eligibility…" rows="1"
+          onkeydown="handleKey(event)"></textarea>
+        <button class="btn-send" id="send-btn" onclick="sendMessage()">➤</button>
+      </div>
+      <div class="chat-footer">
+        ⚠️ Indicative only. Final rates & approval subject to underwriting and credit assessment.
+      </div>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

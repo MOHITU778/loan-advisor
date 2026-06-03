@@ -1,0 +1,41 @@
+{
+  "demo_user_001": {
+    "user_id": "demo_user_001",
+    "name": "Priya Sharma",
+    "token": "token_priya_001",
+    "profile": {
+      "monthly_income": 75000,
+      "employment_type": "salaried",
+      "existing_emi": 8000,
+      "credit_score": 720,
+      "has_existing_loan": false,
+      "city": "Mumbai"
+    }
+  },
+  "demo_user_002": {
+    "user_id": "demo_user_002",
+    "name": "Rajan Mehta",
+    "token": "token_rajan_002",
+    "profile": {
+      "monthly_income": 120000,
+      "employment_type": "self_employed_business",
+      "existing_emi": 15000,
+      "credit_score": 690,
+      "has_existing_loan": false,
+      "city": "Delhi"
+    }
+  },
+  "demo_user_003": {
+    "user_id": "demo_user_003",
+    "name": "Anita Desai",
+    "token": "token_anita_003",
+    "profile": {
+      "monthly_income": 35000,
+      "employment_type": "salaried",
+      "existing_emi": 5000,
+      "credit_score": 640,
+      "has_existing_loan": true,
+      "city": "Bangalore"
+    }
+  }
+}
